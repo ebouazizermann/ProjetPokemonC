@@ -6,17 +6,19 @@ OBJ= src/main.o \
 	src/pokemon.o \
 	src/capacite.o \
 	src/combat.o \
-	src/carte.o
+	src/carte.o \
+	src/interface.o
 
 
 $(EXE) : $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $^ $(CLIBS)
 
-src/main.o : src/main.c include/combat.h include/pokemon.h include/capacite.h include/carte.h
+src/main.o : src/main.c include/interface.h
 src/pokemon.o : src/pokemon.c include/pokemon.h
 src/capacite.o : src/capacite.c include/capacite.h include/pokemon.h
 src/combat.o : src/combat.c include/combat.h include/pokemon.h include/capacite.h
 src/carte.o : src/carte.c include/carte.h
+src/interface.o : src/interface.c include/interface.h include/pokemon.h include/capacite.h include/carte.h
 
 %.o : %.c
 	$(CC) $(CFLAGS) -c $< -o $@
