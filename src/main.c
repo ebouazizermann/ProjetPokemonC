@@ -1,32 +1,10 @@
-#include "combat.h"
-#include "pokemon.h"
-#include "capacite.h"
+#include "carte.h"
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 
 int main(void) {
-    Pokemon salameche;
-    Pokemon bulbizarre;
-    Capacite flammeche;
-    Capacite rugissement;
-
-    srand((unsigned int)time(NULL));
-
-    salameche = pokemon_creer("Salameche", TYPE_FEU, 50, 15, 18, 10, 12, 16);
-    bulbizarre = pokemon_creer("Bulbizarre", TYPE_PLANTE, 55, 12, 15, 14, 14, 11);
-
-    flammeche = capacite_creer("Flammeche", "Envoie une petite flamme sur l'ennemi.",
-                               TYPE_FEU, SPECIALE, EFFET_AUCUN, 40, 100, 25);
-    rugissement = capacite_creer("Rugissement", "Baisse la defense de la cible.",
-                                 TYPE_NORMAL, STATUT, EFFET_BAISSE_DEFENSE, 0, 100, 40);
-
-    pokemon_apprendre_capacite(&salameche, flammeche);
-    pokemon_apprendre_capacite(&salameche, rugissement);
-
-    capacite_afficher(&salameche.capacites[0]);
-    capacite_utiliser(&salameche.capacites[1], &salameche, &bulbizarre);
-    capacite_utiliser(&salameche.capacites[0], &salameche, &bulbizarre);
-
+    Carte route1 = carte_creer("Route_01", 12, 24);
+    carte_remplir_zone(&route1, 3, 2, 8, 5, CASE_HERBE);
+    carte_placer_element(&route1, 18, 3, CASE_SOIN);
+    carte_editeur_interactif(&route1);
     return 0;
 }
