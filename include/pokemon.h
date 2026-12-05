@@ -15,6 +15,8 @@ typedef struct Pokemon {
     int vitesse;
     int precision;
     int esquive;
+    int cran_attaque;
+    int cran_defense;
     Capacite capacites[4];
     int nb_capacites;
     int niveau;
@@ -27,5 +29,6 @@ void pokemon_subir_degats(Pokemon* p, int degats);
 int pokemon_est_ko(const Pokemon* p);
 int pokemon_precision(int precision_lanceur, int esquive_cible);
 int pokemon_apprendre_capacite(Pokemon* p, Capacite c);
+int pokemon_stat_effective(int stat_base, int cran);
 
 #endif

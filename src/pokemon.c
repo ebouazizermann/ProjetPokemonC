@@ -16,6 +16,8 @@ Pokemon pokemon_creer(const char* nom, TypeElement type, int pv_max, int attaque
     p.vitesse = vitesse;
     p.precision = 0;
     p.esquive = 0;
+    p.cran_attaque = 0;
+    p.cran_defense = 0;
     p.nb_capacites = 0;
     p.niveau = 1;
     p.xp = 0;
@@ -43,4 +45,28 @@ int pokemon_apprendre_capacite(Pokemon* p, Capacite c) {
     p->capacites[p->nb_capacites] = c;
     p->nb_capacites++;
     return 1;
+}
+
+void pokemon_reinitialiser_crans(Pokemon* p) {
+    p->cran_attaque = 0;
+    p->cran_defense = 0;
+    p->precision = 0;
+}
+
+int pokemon_stat_effective(int stat_base, int cran) {
+    int resultat;
+
+    if (cran < -6) cran = -6;
+    if (cran > 6) cran = 6;
+    
+    if (cran < 0) {
+        resultat = (stat_base * 2) / (2 - cran);
+    } else {
+        resultat = (stat_base * (2 + cran)) / 2;
+    }
+
+    if (resultat < 1) {
+        resultat = 1;
+    }
+    return resultat;
 }

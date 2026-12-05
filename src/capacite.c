@@ -58,18 +58,26 @@ static void appliquer_effet_statut(const Capacite* c, Pokemon* lanceur, Pokemon*
         }
         printf("%s recupere %d PV !\n", lanceur->nom, soin);
     } else if (c->effet == EFFET_BOOST_ATTAQUE) {
-        lanceur->attaque += 5;
-        printf("L'attaque de %s augmente !\n", lanceur->nom);
+        if (lanceur->cran_attaque < 6) {
+            lanceur->cran_attaque += 1;
+            printf("L'attaque de %s augmente !\n", lanceur->nom);
+        } else {
+            printf("L'attaque de %s ne peut plus augmenter !\n", lanceur->nom);
+        }
     } else if (c->effet == EFFET_BAISSE_DEFENSE) {
-        cible->defense -= 5;
-        if (cible->defense < 1) cible->defense = 1;
-        printf("La defense de %s baisse !\n", cible->nom);
+        if (cible->cran_defense > -6) {
+            cible->cran_defense -= 1;
+            printf("La defense de %s baisse !\n", cible->nom);
+        } else {
+            printf("La defense de %s ne peut plus baisser !\n", cible->nom);
+        }
     } else if (c->effet == EFFET_BAISSE_PRECISION) {
-        cible->precision -= 1;
-        if (cible->precision < -6) cible->precision = -6;
-        printf("La precision de %s baisse !\n", cible->nom);
-    } else {
-        printf("Mais rien ne se passe...\n");
+        if (cible->precision > -6) {
+            cible->precision -= 1;
+            printf("La precision de %s baisse !\n", cible->nom);
+        } else {
+            printf("La precision de %s ne peut plus baisser !\n", cible->nom);
+        }
     }
 }
 
@@ -80,6 +88,8 @@ void capacite_utiliser(Capacite* c, Pokemon* lanceur, Pokemon* cible) {
     int cm;
     int degats_base;
     double efficacite;
+    int atk;
+    int def;
 
     if (c == NULL || lanceur == NULL || cible == NULL) {
         return;
@@ -124,7 +134,9 @@ void capacite_utiliser(Capacite* c, Pokemon* lanceur, Pokemon* cible) {
     }
 
     if (c->categorie == PHYSIQUE) {
-        degats_base = (((2 * lanceur->niveau / 5 + 2) * lanceur->attaque * c->puissance) / cible->defense) / 50 + 2;
+        atk = pokemon_stat_effective(lanceur->attaque, lanceur->cran_attaque);
+        def = pokemon_stat_effective(cible->defense, cible->cran_defense);
+        degats_base = (((2 * lanceur->niveau / 5 + 2) * atk * c->puissance) / def) / 50 + 2;
     } else {
         degats_base = (((2 * lanceur->niveau / 5 + 2) * lanceur->attaque_speciale * c->puissance) / cible->defense_speciale) / 50 + 2;
     }
