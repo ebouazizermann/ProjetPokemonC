@@ -20,6 +20,7 @@ src/capacite.o : src/capacite.c include/capacite.h include/pokemon.h
 src/combat.o : src/combat.c include/combat.h include/pokemon.h include/capacite.h include/interface.h
 src/carte.o : src/carte.c include/carte.h
 src/interface.o : src/interface.c include/interface.h include/pokemon.h include/capacite.h include/carte.h
+src/progression.o : src/progression.c include/progression.h include/pokemon.h include/capacite.h
 
 %.o : %.c
 	$(CC) $(CFLAGS) -c $< -o $@
