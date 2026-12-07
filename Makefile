@@ -7,7 +7,8 @@ OBJ= src/main.o \
 	src/capacite.o \
 	src/combat.o \
 	src/carte.o \
-	src/interface.o
+	src/interface.o \
+	src/progression.o
 
 
 $(EXE) : $(OBJ)
