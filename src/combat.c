@@ -1,5 +1,6 @@
 #include "combat.h"
 #include "pokemon.h"
+#include "progression.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -204,4 +205,6 @@ void combat_lancer_sauvage(Dresseur* d, Pokemon sauvage) {
 
     printf("\nVictoire ! %s sauvage est KO !\n", sauvage.nom);
     pokemon_reinitialiser_crans(actif);
+    
+    progression_gagner_xp(actif, progression_xp_gagnee(&sauvage), courbe_moyenne);
 }
