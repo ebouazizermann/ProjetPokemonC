@@ -30,5 +30,6 @@ int pokemon_est_ko(const Pokemon* p);
 int pokemon_precision(int precision_lanceur, int esquive_cible);
 int pokemon_apprendre_capacite(Pokemon* p, Capacite c);
 int pokemon_stat_effective(int stat_base, int cran);
+void pokemon_reinitialiser_crans(Pokemon* p);
 
 #endif

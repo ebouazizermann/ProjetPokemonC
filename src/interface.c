@@ -1,5 +1,6 @@
 #include "interface.h"
 #include "capacite.h"
+#include "combat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -78,8 +79,6 @@ static Pokemon creer_pokemon_sauvage(void) {
 void interface_combat_sauvage(Dresseur* d) {
     Pokemon sauvage;
     Pokemon* actif;
-    int choix;
-    int i;
 
     if (d == NULL || d->nb_pokemon == 0) return;
 
@@ -91,45 +90,8 @@ void interface_combat_sauvage(Dresseur* d) {
 
     sauvage = creer_pokemon_sauvage();
     printf("\n!!! Un %s sauvage apparait !!!\n", sauvage.nom);
+    combat_lancer_sauvage(d, sauvage);
 
-    while (!pokemon_est_ko(actif) && !pokemon_est_ko(&sauvage)) {
-        printf("\n----------------------------------------\n");
-        printf("%s : %d/%d PV  VS  %s : %d/%d PV\n",
-               actif->nom, actif->pv_actuel, actif->pv_max,
-               sauvage.nom, sauvage.pv_actuel, sauvage.pv_max);
-        printf("Choisissez une action :\n");
-        for (i = 0; i < actif->nb_capacites; i++) {
-            printf("%d. %s (PP: %d/%d)\n", i + 1, actif->capacites[i].nom,
-                   actif->capacites[i].pp_actuel, actif->capacites[i].pp_max);
-        }
-        printf("0. Fuir le combat\n");
-        printf("Votre choix : ");
-
-        if (scanf("%d", &choix) != 1) {
-            while (getchar() != '\n') {}
-            continue;
-        }
-
-        if (choix == 0) {
-            printf("Vous prenez la fuite !\n");
-            return;
-        }
-
-        if (choix >= 1 && choix <= actif->nb_capacites) {
-            capacite_utiliser(&actif->capacites[choix - 1], actif, &sauvage);
-            if (!pokemon_est_ko(&sauvage)) {
-                capacite_utiliser(&sauvage.capacites[0], &sauvage, actif);
-            }
-        } else {
-            printf("Choix invalide.\n");
-        }
-    }
-
-    if (pokemon_est_ko(&sauvage)) {
-        printf("\nVictoire ! %s sauvage est KO !\n", sauvage.nom);
-    } else {
-        printf("\nDefaite... %s est KO !\n", actif->nom);
-    }
 }
 
 void interface_boucle_jeu(Dresseur* d, Carte* c) {
