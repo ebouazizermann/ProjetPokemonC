@@ -3,13 +3,15 @@
 
 #include "pokemon.h"
 #include "carte.h"
+#include "stockage.h"
 
 typedef struct {
     char nom[32];
-    Pokemon equipe[8];
+    Pokemon equipe[EQUIPE_MAX];
     int nb_pokemon;
     int pos_x;
     int pos_y;
+    Stockage pc;
 } Dresseur;
 
 void interface_afficher_titre(void);
