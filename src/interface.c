@@ -108,9 +108,11 @@ void interface_boucle_jeu(Dresseur* d, Carte* c) {
     while (commande != 'p' && commande != 'P') {
         interface_afficher_carte_jeu(c, d);
         printf("Deplacement : [z] Haut | [s] Bas | [q] Gauche | [d] Droite\n");
-        printf("Actions     : [e] Equipe | [p] Quitter la partie\n");
+        printf("Actions     : [e] Equipe | [c] PC | [p] Quitter la partie\n");
         printf("Commande : ");
-        scanf(" %c", &commande);
+        if (scanf(" %c", &commande) != 1) {
+            break;
+        }
 
         nx = d->pos_x;
         ny = d->pos_y;
@@ -119,7 +121,10 @@ void interface_boucle_jeu(Dresseur* d, Carte* c) {
         else if (commande == 's' || commande == 'S') ny++;
         else if (commande == 'q' || commande == 'Q') nx--;
         else if (commande == 'd' || commande == 'D') nx++;
-        else if (commande == 'e' || commande == 'E') {
+        else if (commande == 'c' || commande == 'C') {
+            stockage_menu(d->equipe, &d->nb_pokemon, &d->pc);
+            continue;
+        } else if (commande == 'e' || commande == 'E') {
             interface_afficher_pokemon(&d->equipe[0]);
             continue;
         } else if (commande == 'p' || commande == 'P') {
@@ -157,8 +162,11 @@ static Dresseur creer_dresseur_depart(void) {
                                      TYPE_NORMAL, PHYSIQUE, EFFET_AUCUN, 40, 100, 35);
 
     printf("Entrez votre nom de dresseur : ");
-    scanf("%31s", d.nom);
+    if (scanf("%31s", d.nom) != 1) {
+        strcpy(d.nom, "Sacha");
+    }
     d.nb_pokemon = 1;
+    stockage_init(&d.pc);
     d.pos_x = 1;
     d.pos_y = 1;
 
@@ -217,6 +225,7 @@ void interface_menu_principal(void) {
         if (choix == 1) {
             joueur = creer_dresseur_depart();
             interface_boucle_jeu(&joueur, &carte_jeu);
+            stockage_liberer(&joueur.pc);
         } else if (choix == 2) {
             carte_editeur_interactif(&carte_jeu);
         } else if (choix == 3) {
