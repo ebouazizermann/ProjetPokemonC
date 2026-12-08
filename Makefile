@@ -9,7 +9,8 @@ OBJ= src/main.o \
 	src/carte.o \
 	src/interface.o \
 	src/progression.o \
-	src/stockage.o
+	src/stockage.o \
+	src/evenement.o
 
 
 $(EXE) : $(OBJ)
@@ -21,7 +22,8 @@ src/capacite.o : src/capacite.c include/capacite.h include/pokemon.h
 src/combat.o : src/combat.c include/combat.h include/pokemon.h include/capacite.h include/interface.h
 src/carte.o : src/carte.c include/carte.h
 src/stockage.o : src/stockage.c include/stockage.h include/pokemon.h
-src/interface.o : src/interface.c include/interface.h include/stockage.h include/pokemon.h include/capacite.h include/carte.h
+src/evenement.o : src/evenement.c include/evenement.h include/interface.h include/combat.h include/stockage.h
+src/interface.o : src/interface.c include/interface.h include/evenement.h include/stockage.h include/pokemon.h include/capacite.h include/carte.h
 src/progression.o : src/progression.c include/progression.h include/pokemon.h include/capacite.h
 
 %.o : %.c
