@@ -194,9 +194,14 @@ void carte_editeur_interactif(Carte* c) {
 
         if (choix == 1) {
             printf("Coordonnees x (colonne) et y (ligne) : ");
-            scanf("%d %d", &x1, &y1);
+            if (scanf("%d %d", &x1, &y1) != 2) {
+                while (getchar() != '\n') {}
+                continue;
+            }
             printf("Element ('.' sol, '#' mur, 'H' herbe, 'S' soin, 'D' depart) : ");
-            scanf(" %c", &elem);
+            if (scanf(" %c", &elem) != 1) {
+                continue;
+            }
             if (carte_placer_element(c, x1, y1, elem)) {
                 printf("Element place !\n");
             } else {
@@ -204,14 +209,21 @@ void carte_editeur_interactif(Carte* c) {
             }
         } else if (choix == 2) {
             printf("Coin haut-gauche (x1 y1) et bas-droite (x2 y2) : ");
-            scanf("%d %d %d %d", &x1, &y1, &x2, &y2);
+            if (scanf("%d %d %d %d", &x1, &y1, &x2, &y2) != 4) {
+                while (getchar() != '\n') {}
+                continue;
+            }
             printf("Element ('.' sol, '#' mur, 'H' herbe, 'S' soin) : ");
-            scanf(" %c", &elem);
+            if (scanf(" %c", &elem) != 1) {
+                continue;
+            }
             carte_remplir_zone(c, x1, y1, x2, y2, elem);
             printf("Zone remplie !\n");
         } else if (choix == 3) {
             printf("Nom du fichier de sauvegarde (ex: route1.map) : ");
-            scanf("%63s", fichier);
+            if (scanf("%63s", fichier) != 1) {
+                continue;
+            }
             if (carte_sauvegarder(c, fichier)) {
                 printf("Carte sauvegardee dans %s !\n", fichier);
             } else {
@@ -219,7 +231,9 @@ void carte_editeur_interactif(Carte* c) {
             }
         } else if (choix == 4) {
             printf("Nom du fichier a charger : ");
-            scanf("%63s", fichier);
+            if (scanf("%63s", fichier) != 1) {
+                continue;
+            }
             if (carte_charger(c, fichier)) {
                 printf("Carte chargee depuis %s !\n", fichier);
             } else {
