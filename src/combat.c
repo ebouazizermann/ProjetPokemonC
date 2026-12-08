@@ -69,17 +69,18 @@ static void tour_sauvage(Pokemon* sauvage, Pokemon* cible) {
 
 static int tenter_capture(Dresseur* d, const Pokemon* sauvage) {
 
-    if (d->nb_pokemon >= 8) {
-        printf("Votre equipe est pleine (8/8) ! Capture impossible pour le moment.\n");
-        return 0;
-    }
-
     printf("Vous lancez une Pokeball sur %s...\n", sauvage->nom);
     if (((rand() % 100) + 1) <= (90 - ((sauvage->pv_actuel * 65) / sauvage->pv_max))) {
-        printf("Felicitations ! %s a ete capture et rejoint votre equipe !\n", sauvage->nom);
-        d->equipe[d->nb_pokemon] = *sauvage;
-        pokemon_reinitialiser_crans(&d->equipe[d->nb_pokemon]);
-        d->nb_pokemon++;
+        if (d->nb_pokemon < EQUIPE_MAX) {
+            printf("Felicitations ! %s a ete capture et rejoint votre equipe !\n", sauvage->nom);
+            d->equipe[d->nb_pokemon] = *sauvage;
+            pokemon_reinitialiser_crans(&d->equipe[d->nb_pokemon]);
+            d->nb_pokemon++;
+        } else {
+            printf("Felicitations ! %s a ete capture ! Votre equipe est pleine, il est envoye dans le PC.\n", sauvage->nom);
+            stockage_ajouter(&d->pc, *sauvage);
+            pokemon_reinitialiser_crans(&d->pc.pokemons[d->pc.nb - 1]);
+        }
         return 1;
     }
 
