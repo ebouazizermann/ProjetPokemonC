@@ -1,6 +1,7 @@
 #include "interface.h"
 #include "capacite.h"
 #include "combat.h"
+#include "evenement.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -55,7 +56,7 @@ void interface_afficher_carte_jeu(const Carte* c, const Dresseur* d) {
         }
         printf("\n");
     }
-    printf("Legende : [@] Vous  [.] Sol  [#] Mur  [H] Herbes  [S] Soin\n");
+    printf("Legende : [@] Vous  [.] Sol  [#] Mur  [H] Herbes  [S] Soin  [P] PC  [B] Barriere  [F] Foret\n");
 }
 
 static Pokemon creer_pokemon_sauvage(void) {
@@ -98,7 +99,6 @@ void interface_boucle_jeu(Dresseur* d, Carte* c) {
     char commande = '\0';
     int nx;
     int ny;
-    char case_actuelle;
 
     if (d == NULL || c == NULL) return;
 
@@ -134,23 +134,18 @@ void interface_boucle_jeu(Dresseur* d, Carte* c) {
             continue;
         }
 
-        if (nx < 0 || nx >= c->colonnes || ny < 0 || ny >= c->lignes ||
-            c->grille[ny][nx] == CASE_MUR) {
+        if (nx < 0 || nx >= c->colonnes || ny < 0 || ny >= c->lignes) {
             printf("Passage bloque par un obstacle !\n");
+            continue;
+        }
+
+        if (!evenement_peut_entrer(d, c->grille[ny][nx])) {
             continue;
         }
 
         d->pos_x = nx;
         d->pos_y = ny;
-        case_actuelle = c->grille[ny][nx];
-
-        if (case_actuelle == CASE_SOIN) {
-            interface_soigner_equipe(d);
-        } else if (case_actuelle == CASE_HERBE) {
-            if ((rand() % 100) < 30) {
-                interface_combat_sauvage(d);
-            }
-        }
+        evenement_declencher(d, c->grille[ny][nx]);
     }
 }
 
@@ -208,6 +203,7 @@ void interface_menu_principal(void) {
     carte_jeu = carte_creer("Route_01", 12, 24);
     carte_remplir_zone(&carte_jeu, 3, 2, 8, 5, CASE_HERBE);
     carte_placer_element(&carte_jeu, 18, 3, CASE_SOIN);
+    evenement_preparer_carte(&carte_jeu);
 
     while (choix != 3) {
         interface_afficher_titre();
