@@ -78,8 +78,9 @@ static int tenter_capture(Dresseur* d, const Pokemon* sauvage) {
             d->nb_pokemon++;
         } else {
             printf("Felicitations ! %s a ete capture ! Votre equipe est pleine, il est envoye dans le PC.\n", sauvage->nom);
-            stockage_ajouter(&d->pc, *sauvage);
-            pokemon_reinitialiser_crans(&d->pc.pokemons[d->pc.nb - 1]);
+            if (stockage_ajouter(&d->pc, *sauvage)) { 
+                pokemon_reinitialiser_crans(&d->pc.pokemons[d->pc.nb - 1]); 
+            }
         }
         return 1;
     }

@@ -1,6 +1,8 @@
 #include "carte.h"
+#include "evenement.h"
 #include <stdio.h>
 #include <string.h>
+
 
 Carte carte_creer(const char* nom, int lignes, int colonnes) {
     Carte c;
@@ -52,8 +54,8 @@ void carte_afficher(const Carte* c) {
         }
         printf("\n");
     }
-    printf("Legende : [%c] Sol  [%c] Mur  [%c] Herbes  [%c] Soin  [%c] Depart\n",
-           CASE_SOL, CASE_MUR, CASE_HERBE, CASE_SOIN, CASE_DEPART);
+    printf("Legende : [%c] Sol  [%c] Mur  [%c] Herbes  [%c] Soin  [%c] Depart [%c] PC [%c] Barriere [%c] Foret\n",
+           CASE_SOL, CASE_MUR, CASE_HERBE, CASE_SOIN, CASE_DEPART, CASE_PC, CASE_BARRIERE, CASE_FORET);
 }
 
 int carte_placer_element(Carte* c, int x, int y, char element) {
@@ -149,7 +151,6 @@ int carte_charger(Carte* c, const char* chemin_fichier) {
         return 0;
     }
 
-    /* Consommer le retour a la ligne apres les dimensions */
     while ((ch = fgetc(f)) != '\n' && ch != EOF) {}
 
     for (i = 0; i < c->lignes; i++) {
@@ -200,6 +201,7 @@ void carte_editeur_interactif(Carte* c) {
             }
             printf("Element ('.' sol, '#' mur, 'H' herbe, 'S' soin, 'D' depart) : ");
             if (scanf(" %c", &elem) != 1) {
+                while (getchar() != '\n') {}
                 continue;
             }
             if (carte_placer_element(c, x1, y1, elem)) {

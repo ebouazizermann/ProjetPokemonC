@@ -2,6 +2,7 @@
 #include "capacite.h"
 #include "combat.h"
 #include "evenement.h"
+#include "carte.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,7 +57,8 @@ void interface_afficher_carte_jeu(const Carte* c, const Dresseur* d) {
         }
         printf("\n");
     }
-    printf("Legende : [@] Vous  [.] Sol  [#] Mur  [H] Herbes  [S] Soin  [P] PC  [B] Barriere  [F] Foret\n");
+    printf("Legende : [%c] Sol  [%c] Mur  [%c] Herbes  [%c] Soin  [%c] Depart [%c] PC [%c] Barriere [%c] Foret\n",
+           CASE_SOL, CASE_MUR, CASE_HERBE, CASE_SOIN, CASE_DEPART, CASE_PC, CASE_BARRIERE, CASE_FORET);
 }
 
 static Pokemon creer_pokemon_sauvage(void) {
