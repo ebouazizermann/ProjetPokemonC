@@ -67,22 +67,30 @@ Case : Signification
 
 3. Organisation du code
 
-
 ProjetPokemonC/
-├── Makefile
-├── include/        (fichiers .h : types et prototypes)
-└── src/            (fichiers .c : implémentation)
+|-Makefile
+|-include/ (fichiers .h : types et prototypes)
+|-src/ (fichiers .c : implémentation)
 
 
 | Module | Fichiers | Rôle |
+
 | Pokémon | pokemon.h/.c | Structure Pokemon, création, dégâts, KO, crans de statistiques |
+
 | Capacités | capacite.h/.c | Structure Capacite, types, efficacité, calcul des dégâts, effets de statut |
+
 | Combat | combat.h/.c | Boucle de combat, ordre des tours, capture, fuite, changement de Pokémon |
+
 | Carte | carte.h/.c | Structure Carte, affichage, éditeur, sauvegarde et chargement (fopen, fprintf, fscanf) |
+
 | Interface | interface.h/.c | Structure Dresseur, menu principal, boucle de jeu, affichage |
+
 | Progression | progression.h/.c | XP, courbes de niveau, montée de niveau, apprentissage de capacités |
+
 | Stockage | stockage.h/.c | PC de stockage dynamique (malloc / realloc / free), transferts équipe <-> PC |
+
 | Événements | evenement.h/.c | Conditions d'accès aux cases, événements déclenchés sur la carte, zone de la forêt |
+
 | Main | main.c | Point d'entrée : initialise l'aléatoire et lance le menu |
 
 Éléments du langage C utilisés
@@ -134,15 +142,14 @@ Ilhan
 
 Modules réalisés : 2 (capacités), 5 (éditeur de terrain), 8 (interface et boucle de jeu CLI), ainsi que le point d'entrée main.c.
 
-Capacités et types (module 2) : mise en place des enum (TypeElement, CategorieCapacite, EffetStatut), de la table des efficacités élémentaires (×2, ×0,5, ×1), de la gestion des PP et du calcul des dégâts physiques, spéciaux et de statut via des pointeurs (Capacite, Pokemon) pour modifier directement les créatures en mémoire.
+- Capacités et types (module 2) : mise en place des enum (TypeElement, CategorieCapacite, EffetStatut), de la table des efficacités élémentaires (×2, ×0,5, ×1), de la gestion des PP et du calcul des dégâts physiques, spéciaux et de statut via des pointeurs (Capacite, Pokemon) pour modifier directement les créatures en mémoire.
+- Éditeur de terrain (module 5) : modélisation de la structure Carte autour d'un tableau 2D (char grille[20][40]), création d'un éditeur console interactif (placement case par case ou par zone rectangulaire), gestion de l'unicité du point de départ D, et persistance sur disque en fichiers texte (fopen, fprintf, fscanf, fputc, fgetc).
+- Interface et boucle de jeu (module 8) : création de la structure Dresseur, du menu principal, du choix du starter et de la navigation clavier (z/q/s/d) avec collisions prédictives. Le symbole du joueur (@) est affiché dynamiquement lors du rendu console sans écraser la case sous-jacente dans carte.grille.
 
-Éditeur de terrain (module 5) : modélisation de la structure Carte autour d'un tableau 2D (char grille[20][40]), création d'un éditeur console interactif (placement case par case ou par zone rectangulaire), gestion de l'unicité du point de départ D, et persistance sur disque en fichiers texte (fopen, fprintf, fscanf, fputc, fgetc).
+Difficultés : 
 
-Interface et boucle de jeu (module 8) : création de la structure Dresseur, du menu principal, du choix du starter et de la navigation clavier (z/q/s/d) avec collisions prédictives. Le symbole du joueur (@) est affiché dynamiquement lors du rendu console sans écraser la case sous-jacente dans carte.grille.
-
-Difficultés : gérer l'inversion entre les coordonnées (x, y) et l'indexation matricielle grille[y][x] en C, éviter les boucles infinies et décalages de tampon clavier avec scanf, respecter strictement les règles de la norme -ansi -Werror, et prendre en main les branches et Pull Requests sur Git/GitHub.
-
-Lien avec la formation : ce projet m'a permis d'appliquer concrètement les pointeurs, les structures imbriquées, les tableaux 2D, les entrées/sorties sur fichiers et l'architecture modulaire avec Makefile, tout en découvrant le travail collaboratif sur un dépôt commun.
+- gérer l'inversion entre les coordonnées (x, y) et l'indexation matricielle grille[y][x] en C, éviter les boucles infinies et décalages de tampon clavier avec scanf, respecter strictement les règles de la norme -ansi -Werror, et prendre en main les branches et Pull Requests sur Git/GitHub.
+- Lien avec la formation : ce projet m'a permis d'appliquer concrètement les pointeurs, les structures imbriquées, les tableaux 2D, les entrées/sorties sur fichiers et l'architecture modulaire avec Makefile, tout en découvrant le travail collaboratif sur un dépôt commun.
 
 Duncan
 
@@ -152,7 +159,9 @@ Modules réalisés : 3 (stockage), 4 (progression), 6 (événements et zones), a
 - Stockage (module 3) : le PC est un tableau dynamique (Stockage : pointeur, nombre d'éléments, capacité). Quand il est plein, sa capacité double avec realloc, ce qui évite de réallouer à chaque ajout. Les transferts vérifient qu'on garde au moins un Pokémon dans l'équipe et qu'on ne dépasse pas 8.
 - Événements et zones (module 6) : j'ai séparé la question « peut-on aller sur cette case ? » (evenement_peut_entrer) de « que se passe-t-il sur cette case ? » (evenement_declencher). La barrière n'est franchissable qu'avec un Pokémon de niveau 3, ce qui relie la progression à l'exploration de la carte.
 
-Difficultés : découvrir git et GitHub en cours de projet, comprendre l'allocation dynamique, et faire compiler le projet sans warning avec -Werror sous Ubuntu (les valeurs de retour de scanf devaient être vérifiées).
+Difficultés : 
+
+- découvrir git et GitHub en cours de projet, comprendre l'allocation dynamique, et faire compiler le projet sans warning avec -Werror sous Ubuntu (les valeurs de retour de scanf devaient être vérifiées).
 
 Lien avec la formation : ce projet m'a fait utiliser concrètement les structures, les pointeurs, les pointeurs de fonctions et malloc vus en cours, ainsi que la compilation séparée avec un Makefile.
 
